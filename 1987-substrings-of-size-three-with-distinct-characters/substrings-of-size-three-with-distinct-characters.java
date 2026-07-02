@@ -1,26 +1,21 @@
 class Solution {
     public int countGoodSubstrings(String s) {
-        //akshaya
-        int n=s.length();
-        int sl=3;
-        int count=0;
-        String m="";
-        for(int i=0;i<=n-sl;i++){
-            m="";
-            for(int j=i;j<=i+(sl-1);j++){
-                m+=s.charAt(j);
-            }
-            int a=m.length();
-            boolean isEqual=false;
-            for(int v=0;v<a-1;v++){
-                for(int q=v+1;q<a;q++){
-                    if(m.charAt(v)==m.charAt(q)){
-                        isEqual=true;
-                        break;
-                    }
+        int l=0,n=s.length(),count=0,sl=3;
+        HashMap <Character,Integer> hm =new HashMap<>();
+        for(int r=0;r<n;r++){
+            char ch=s.charAt(r);
+            hm.put(ch,hm.getOrDefault(ch,0)+1);
+
+            if(r-l==sl){
+                char temp=s.charAt(l);
+                hm.put(temp,hm.get(temp)-1);
+                if(hm.get(temp)==0){
+                    hm.remove(temp);
                 }
+                l++;
             }
-            if(isEqual==false){
+
+            if(hm.size()==sl){
                 count++;
             }
         }
