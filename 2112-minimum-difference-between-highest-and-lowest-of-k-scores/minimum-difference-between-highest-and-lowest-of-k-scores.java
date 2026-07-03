@@ -11,7 +11,6 @@ class Solution {
                 min=Math.min(diff,min);
                 l++;
             }
-
         }
         return min;
     }
