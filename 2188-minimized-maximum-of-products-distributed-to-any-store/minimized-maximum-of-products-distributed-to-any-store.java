@@ -3,15 +3,15 @@ class Solution {
         int temp=0;
         for(int i=0;i<quantities.length;i++){
             int val=quantities[i];
-            temp+=(val/num);
+            temp=(val/num);
             if(val%num!=0){
                 temp++;
             }
-            
-        }
-        if(temp>n){
+            n-=temp;
+            if(n<0){
                 return false;
             }
+        }
         return true;
     }
     public int minimizedMaximum(int n, int[] quantities) {
