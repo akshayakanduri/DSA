@@ -6,7 +6,7 @@ class Solution {
             if(ch=='(' || ch=='[' || ch=='{' ){
                 st.push(ch);
             }else{
-                if(st.size()==0 || ch==')' && st.peek()!='(' || ch==']' && st.peek()!='[' || ch=='}' && st.peek()!='{'){
+                if(st.isEmpty() || ( ch==')' && st.peek()!='(' ) || ( ch==']' && st.peek()!='[' ) || ( ch=='}' && st.peek()!='{' )){
                     return false;
                 }else{
                     st.pop();
