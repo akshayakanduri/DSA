@@ -6,12 +6,10 @@ class Solution {
             if(ch=='(' || ch=='[' || ch=='{' ){
                 st.push(ch);
             }else{
-                if(st.size()==0){
+                if(st.size()==0 || ch==')' && st.peek()!='(' || ch==']' && st.peek()!='[' || ch=='}' && st.peek()!='{'){
                     return false;
-                }else if(ch==')' && st.peek()=='('|| ch==']' && st.peek()=='[' || ch=='}' && st.peek()=='{'){
-                    st.pop();
                 }else{
-                    return false;
+                    st.pop();
                 }
             }
         }
