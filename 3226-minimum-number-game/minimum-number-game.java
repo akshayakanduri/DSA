@@ -6,12 +6,10 @@ class Solution {
             pq.add(nums[i]);
         }
         for(int i=0;i<nums.length;i+=2){
-            // if(!pq.isEmpty()){
-                int a=pq.poll();
-                int b=pq.poll();
-                arr[i]=b;
-                arr[i+1]=a;
-            // }
+            int a=pq.poll();
+            int b=pq.poll();
+            arr[i]=b;
+            arr[i+1]=a;
         }
         return arr;
     }
